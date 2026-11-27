@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aksara &amp; Seduh | Kafe &amp; Ruang Baca Independen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">Aksara<span>&amp;</span>Seduh</a>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Beranda</a></li>
+          <li><a href="profile.html" class="nav-link">Ruang &amp; Reservasi</a></li>
+          <li><a href="catalog.html" class="nav-link">Menu &amp; Buku</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="openCartBtn" class="cart-trigger" aria-label="Buka Keranjang Pesanan">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Keranjang (<strong id="navCartCount">0</strong>)</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" aria-label="Ubah Mode Tampilan" title="Mode Lampu Baca Malam">
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-svg icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button id="menuToggle" class="icon-btn hamburger" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <article class="hero-copy">
+          <div class="status-tag">
+            <span class="pulse-dot"></span> Buka Hari Ini • 08.00 – 22.00 WIB
+          </div>
+          <h1 class="heading-serif">
+            Tempat Nyaman untuk Membaca, Nugas, &amp; Menikmati Seduhan Favorit.
+          </h1>
+          <p class="hero-desc">
+            <strong>Aksara &amp; Seduh</strong> memadukan kafe santai dan ruang baca independen di Cipete, Jakarta Selatan. Nikmati pilihan kopi, teh, minuman non-kopi, hidangan pendamping, serta ratusan koleksi buku yang bebas dibaca di tempat.
+          </p>
+          <div class="hero-cta">
+            <a href="catalog.html" class="btn btn-primary">Lihat Menu &amp; Koleksi Buku →</a>
+            <a href="profile.html" class="btn btn-outline">Cek &amp; Reservasi Meja</a>
+          </div>
+          <div class="facility-strip">
+            <div class="facility-pill">
+              <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              <span>Wi-Fi Cepat</span>
+            </div>
+            <div class="facility-pill">
+              <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              <span>Stopkontak Tiap Meja</span>
+            </div>
+            <div class="facility-pill">
+              <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>400+ Buku Baca Gratis</span>
+            </div>
+            <div class="facility-pill">
+              <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+              <span>Minuman &amp; Hidangan</span>
+            </div>
+          </div>
+        </article>
+
+        <figure class="hero-visual-frame">
+          <div class="hero-photo-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=80"
+              alt="Suasana sudut meja kayu hangat dan rak buku di kafe Aksara & Seduh"
+              class="hero-photo"
+            />
+            <span class="photo-float-badge">9 dari 12 Meja Tersedia</span>
+          </div>
+          <figcaption class="visual-caption">
+            <span>Lantai 1 Area Kafe &amp; Lantai 2 Zona Tenang</span>
+            <strong>Cipete Raya No. 42</strong>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Galeri Suasana Ruang -->
+    <section class="section-block alt-bg">
+      <div class="container">
+        <header class="section-header-flex">
+          <div>
+            <span class="eyebrow">Suasana Kedai</span>
+            <h2 class="heading-serif">Sudut Favorit untuk Membaca &amp; Bekerja</h2>
+            <p class="body-muted">Dua lantai dengan pencahayaan hangat dan kursi nyaman yang mendukung duduk berlama-lama.</p>
+          </div>
+          <a href="profile.html" class="btn btn-outline">Lihat Denah 12 Meja →</a>
+        </header>
+
+        <div class="cards-grid three-cols">
+          <figure class="card gallery-card">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=80" alt="Area kafe lantai satu dengan pencahayaan alami" class="gallery-photo" loading="lazy" />
+            <figcaption class="gallery-caption">
+              <span class="mono-label">LANTAI 1</span>
+              <h3>Area Kafe &amp; Meja Komunal</h3>
+              <p class="body-muted">Cocok untuk diskusi ringan sambil menikmati seduhan kopi dan camilan.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="card gallery-card">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=80" alt="Rak koleksi buku sastra dan pengembangan diri" class="gallery-photo" loading="lazy" />
+            <figcaption class="gallery-caption">
+              <span class="mono-label">KOLEKSI BACAAN</span>
+              <h3>Rak Buku Bebas Baca</h3>
+              <p class="body-muted">Tersedia lebih dari 400 judul buku fiksi, sastra Indonesia, dan desain.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="card gallery-card">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80" alt="Meja baca dengan secangkir kopi hangat" class="gallery-photo" loading="lazy" />
+            <figcaption class="gallery-caption">
+              <span class="mono-label">LANTAI 2 MEZANIN</span>
+              <h3>Zona Tenang &amp; Bilik Fokus</h3>
+              <p class="body-muted">Dilengkapi lampu baca meja dan stopkontak di setiap titik duduk.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paket Bundling Minuman & Buku -->
+    <section class="section-block">
+      <div class="container">
+        <header class="section-header-flex">
+          <div>
+            <span class="eyebrow">Paket Hemat</span>
+            <h2 class="heading-serif">Bundling Minuman &amp; Buku Pilihan</h2>
+            <p class="body-muted">Lebih hemat dengan paket siap pesan untuk menemani waktu membaca atau mengerjakan tugas.</p>
+          </div>
+          <a href="catalog.html" class="btn btn-outline">Lihat Semua Menu →</a>
+        </header>
+
+        <div class="cards-grid three-cols">
+          <article class="card bundle-card">
+            <div>
+              <div class="bundle-badge">Hemat Rp 10.000</div>
+              <h3>Paket Pagi Produktif</h3>
+              <p class="body-muted">1 Caffè Latte + 1 Buku <strong>Filosofi Teras</strong> karya Henry Manampiring.</p>
+              <div class="temp-selector mt-1" role="group" aria-label="Suhu Caffè Latte">
+                <button type="button" class="temp-btn active" data-temp="Cold">Cold</button>
+                <button type="button" class="temp-btn" data-temp="Hot">Hot</button>
+              </div>
+            </div>
+            <div class="bundle-footer">
+              <div>
+                <span class="old-price">Rp 128.000</span>
+                <strong class="price-tag">Rp 118.000</strong>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary add-cart-btn" data-name="Bundling: Caffè Latte + Filosofi Teras" data-price="118000">
+                + Pesan
+              </button>
+            </div>
+          </article>
+
+          <article class="card bundle-card">
+            <div>
+              <div class="bundle-badge">Best Seller</div>
+              <h3>Paket Sore Sastra</h3>
+              <p class="body-muted">1 Es Kopi Susu Gula Aren + 1 Novel <strong>Laut Bercerita</strong> karya Leila S. Chudori.</p>
+            </div>
+            <div class="bundle-footer">
+              <div>
+                <span class="old-price">Rp 135.000</span>
+                <strong class="price-tag">Rp 125.000</strong>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary add-cart-btn" data-name="Bundling: Es Kopi Susu + Laut Bercerita" data-price="125000">
+                + Pesan
+              </button>
+            </div>
+          </article>
+
+          <article class="card bundle-card">
+            <div>
+              <div class="bundle-badge">Non-Kopi</div>
+              <h3>Paket Tenang Akhir Pekan</h3>
+              <p class="body-muted">1 Kyoto Matcha Latte + 1 Buku <strong>Atomic Habits</strong> karya James Clear.</p>
+              <div class="temp-selector mt-1" role="group" aria-label="Suhu Matcha Latte">
+                <button type="button" class="temp-btn active" data-temp="Cold">Cold</button>
+                <button type="button" class="temp-btn" data-temp="Hot">Hot</button>
+              </div>
+            </div>
+            <div class="bundle-footer">
+              <div>
+                <span class="old-price">Rp 140.000</span>
+                <strong class="price-tag">Rp 128.000</strong>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary add-cart-btn" data-name="Bundling: Matcha Latte + Atomic Habits" data-price="128000">
+                + Pesan
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu & Bacaan Terpopuler -->
+    <section class="section-block alt-bg">
+      <div class="container">
+        <header class="section-header">
+          <span class="eyebrow">Paling Sering Dipesan</span>
+          <h2 class="heading-serif">Menu &amp; Bacaan Terpopuler</h2>
+          <p class="body-muted">Pilihan minuman, hidangan, dan buku yang paling banyak dicari minggu ini.</p>
+        </header>
+
+        <div class="cards-grid four-cols">
+          <article class="card mini-product-card">
+            <div class="mini-art">
+              <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Es Kopi Susu Gula Aren" class="menu-photo" loading="lazy" />
+            </div>
+            <div class="mini-card-body">
+              <div>
+                <span class="mono-label">Kopi</span>
+                <h3>Es Kopi Susu Gula Aren</h3>
+              </div>
+              <div class="mini-card-foot">
+                <span class="price-tag">Rp 26.000</span>
+                <button type="button" class="btn btn-sm btn-primary add-cart-btn" data-name="Es Kopi Susu Gula Aren" data-price="26000">+ Pesan</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card mini-product-card">
+            <div class="mini-art">
+              <img src="https://i.pinimg.com/1200x/80/6e/ae/806eaec40f9d2acaf2288349aa063115.jpg" alt="Ube Taro Velvet Latte" class="menu-photo" loading="lazy" />
+            </div>
+            <div class="mini-card-body">
+              <div>
+                <span class="mono-label">Non-Kopi • Cold</span>
+                <h3>Ube Taro Velvet Latte</h3>
+              </div>
+              <div class="mini-card-foot">
+                <span class="price-tag">Rp 32.000</span>
+                <button type="button" class="btn btn-sm btn-primary add-cart-btn" data-name="Ube Taro Velvet Latte" data-price="32000">+ Pesan</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card mini-product-card">
+            <div class="mini-art">
+              <img src="https://i.pinimg.com/736x/eb/a6/bc/eba6bcbe1211dd7e37e3d71ed3535b44.jpg" alt="Chicken Katsu Curry Rice" class="menu-photo" loading="lazy" />
+            </div>
+            <div class="mini-card-body">
+              <div>
+                <span class="mono-label">Makanan Berat</span>
+                <h3>Chicken Katsu Curry Rice</h3>
+              </div>
+              <div class="mini-card-foot">
+                <span class="price-tag">Rp 42.000</span>
+                <button type="button" class="btn btn-sm btn-primary add-cart-btn" data-name="Chicken Katsu Curry Rice" data-price="42000">+ Pesan</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card mini-product-card">
+            <div class="mini-art bg-warm">
+              <div class="book-thumb cover-navy">
+                <span>LEILA S. CHUDORI</span>
+                <strong>Laut Bercerita</strong>
+              </div>
+            </div>
+            <div class="mini-card-body">
+              <div>
+                <span class="mono-label">Buku Fiksi</span>
+                <h3>Laut Bercerita</h3>
+              </div>
+              <div class="mini-card-foot">
+                <span class="price-tag">Rp 109.000</span>
+                <button type="button" class="btn btn-sm btn-primary add-cart-btn" data-name="Buku: Laut Bercerita" data-price="109000">+ Pesan</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section-block">
+      <div class="container narrow-container">
+        <header class="section-header">
+          <span class="eyebrow">Informasi Pengunjung</span>
+          <h2 class="heading-serif">Pertanyaan yang Sering Diajukan</h2>
+          <p class="body-muted">Hal-hal yang sering ditanyakan sebelum berkunjung ke Aksara &amp; Seduh.</p>
+        </header>
+
+        <div class="accordion" id="cafeAccordion">
+          <div class="accordion-item active">
+            <button class="accordion-header" type="button" aria-expanded="true">
+              <span>Apakah buku di rak boleh dibaca gratis di tempat?</span>
+              <span class="acc-icon">−</span>
+            </button>
+            <div class="accordion-body">
+              <p>Boleh. Seluruh buku sampel di rak baca dapat dibaca gratis selama berada di area kedai. Jika ingin membeli salinan baru yang masih tersegel, silakan pilih di katalog atau tanyakan ke kasir.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" type="button" aria-expanded="false">
+              <span>Apakah ada pilihan minuman untuk yang tidak minum kopi?</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>Tentu. Kami menyediakan kategori khusus Teh serta minuman Non-Kopi seperti Kyoto Matcha Latte, Ube Taro Velvet Latte, Creamy Tiramisu Latte, dan Signature Dark Chocolate.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" type="button" aria-expanded="false">
+              <span>Bagaimana cara memesan meja untuk nugas atau baca buku?</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>Buka halaman <strong>Ruang &amp; Reservasi</strong>, pilih meja yang masih tersedia pada denah Lantai 1 atau Lantai 2, lalu masukkan nama dan jam kedatanganmu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Keranjang Pesanan -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang Pesanan">
+    <div class="drawer-header">
+      <div>
+        <span class="mono-label">PESANAN MEJA &amp; BUKU</span>
+        <h2 class="heading-serif">Keranjang Pesanan</h2>
+      </div>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Tutup Keranjang Pesanan">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawerCartList"></div>
+
+    <div class="drawer-footer">
+      <div class="promo-box">
+        <input type="text" id="drawerPromoInput" placeholder="Kode promo (coba: VETERAN10)" aria-label="Kode Promo" />
+        <button type="button" id="drawerPromoBtn" class="btn btn-sm btn-outline">Pakai</button>
+      </div>
+      <p class="discount-badge hidden" id="drawerDiscountText">Diskon mahasiswa 10% aktif</p>
+
+      <div class="drawer-total-row">
+        <span>Total Pembayaran</span>
+        <strong id="drawerTotalPrice">Rp 0</strong>
+      </div>
+
+      <form id="drawerCheckoutForm" class="drawer-form" novalidate>
+        <input type="text" id="drawerCustName" placeholder="Nama Pemesan" required />
+        <input type="text" id="drawerTableInfo" placeholder="No. Meja (mis. A1) atau Takeaway" required />
+        <button type="submit" class="btn btn-primary full-width">Kirim Pesanan Sekarang</button>
+      </form>
+      <div id="drawerReceipt" class="receipt-alert hidden" role="status" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <strong>Aksara &amp; Seduh — Kafe &amp; Ruang Baca Independen</strong>
+        <p>&copy; 2026 Dikembangkan oleh Pinkan Gitalis Guinatari • Final Project Study Club Web Basic KSM Veterantech UPNVJ.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="profile.html">Ruang &amp; Reservasi</a>
+        <a href="catalog.html">Menu &amp; Buku</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
